@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Place You Imagined</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{background:#08172a;color:white;touch-action:none}
+#world{position:relative;width:100%;height:100%;overflow:hidden;transition:background 2s ease}
+.sky{position:absolute;inset:0 0 42%;background:linear-gradient(#79d7ff 0%,#dff8ff 75%,#fce9c9 100%);transition:2s}
+.moon,.sun{position:absolute;border-radius:50%;width:80px;height:80px;top:9%;right:12%;background:#fff6c7;box-shadow:0 0 35px #fff2a8;transition:2s}
+.sun{background:#fff0a0}
+.mountains{position:absolute;left:-5%;bottom:32%;width:110%;height:48%;background:#496c74;clip-path:polygon(0 80%,14% 42%,25% 70%,39% 18%,53% 67%,68% 30%,80% 70%,92% 37%,100% 76%,100% 100%,0 100%);filter:drop-shadow(0 -8px 4px #254b58)}
+.mountains:after{content:"";position:absolute;inset:10% 0 0;background:#d9f1ed;clip-path:polygon(14% 42%,25% 70%,39% 18%,53% 67%,68% 30%,80% 70%,92% 37%,100% 76%,100% 84%,92% 53%,80% 82%,68% 42%,53% 78%,39% 31%,25% 82%,14% 55%);opacity:.9}
+.valley{position:absolute;bottom:0;width:100%;height:42%;background:linear-gradient(#6e9b68,#31563c);clip-path:polygon(0 35%,20% 20%,40% 38%,56% 18%,75% 34%,100% 15%,100% 100%,0 100%)}
+.sea{position:absolute;bottom:0;right:-4%;width:58%;height:37%;background:linear-gradient(#42b8d0,#176a9b);clip-path:polygon(0 30%,20% 22%,40% 28%,60% 18%,80% 30%,100% 20%,100% 100%,0 100%);opacity:.95}
+.wave{position:absolute;bottom:18%;right:3%;width:48%;height:7%;border-top:3px solid #b9f4ff;border-radius:50%;animation:wave 2.5s infinite ease-in-out;opacity:.7}
+.wave.w2{bottom:25%;right:12%;animation-delay:.8s;width:38%}
+@keyframes wave{50%{transform:translateX(-12px) scaleX(.92)}}
+.waterfall{position:absolute;left:31%;bottom:25%;width:8%;height:30%;background:linear-gradient(90deg,transparent,#bdf6ff,transparent);clip-path:polygon(35% 0,75% 0,100% 100%,0 100%);filter:drop-shadow(0 0 7px #9eeaff);animation:flow .7s infinite linear}
+@keyframes flow{50%{filter:drop-shadow(0 8px 8px #9eeaff)}}
+.fog{position:absolute;left:0;right:0;bottom:28%;height:14%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:fog 8s infinite alternate ease-in-out}
+@keyframes fog{to{transform:translateX(8%)}}
+.particle{position:absolute;top:-20px;font-size:18px;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+#intro{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(10,35,55,.3),rgba(2,8,20,.88));z-index:10;text-align:center;padding:28px;transition:1s}
+.card{max-width:520px}
+h1{font-size:clamp(34px,10vw,70px);margin:0 0 12px;letter-spacing:-2px}
+p{font-size:17px;line-height:1.6;opacity:.9}
+button{border:0;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:700;background:white;color:#183044;margin-top:12px}
+#ui{position:absolute;z-index:5;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+.title{font-weight:800;text-shadow:0 2px 10px #123}
+.controls{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.controls button{margin:0;padding:9px 12px;font-size:13px;background:rgba(255,255,255,.86)}
+#note{position:absolute;z-index:6;left:50%;bottom:22px;transform:translateX(-50%);width:min(92%,560px);padding:13px 16px;text-align:center;border-radius:18px;background:rgba(4,18,30,.55);backdrop-filter:blur(8px);font-size:14px}
+.hidden{opacity:0;pointer-events:none}
+.spring .sky{background:linear-gradient(#72d9ff,#dff9ff 65%,#f5e4c2)}
+.summer .sky{background:linear-gradient(#35bdf0,#d9f7ff 70%,#f4d99e)}
+.autumn .sky{background:linear-gradient(#9bd0dc,#f5d2a0 70%,#d7a06d)}
+.winter .sky{background:linear-gradient(#526f92,#d9e8f4 72%,#b7cbd4)}
+.night .sky{background:linear-gradient(#07152f,#162c4d 65%,#24394a)}
+.night .sun{background:#eef4ff;box-shadow:0 0 28px #b8d5ff}
+@media(max-width:600px){.mountains{height:42%;bottom:34%}.sea{width:64%}.waterfall{left:28%;width:11%}.controls button{padding:8px 10px}.title{font-size:14px}#note{bottom:14px}}
+</style>
+</head>
+<body>
+<div id="world" class="spring">
+  <div class="sky"></div><div class="sun"></div>
+  <div class="mountains"></div><div class="valley"></div><div class="sea"></div>
+  <div class="wave"></div><div class="wave w2"></div><div class="waterfall"></div><div class="fog"></div>
+  <div id="particles"></div>
+
+  <div id="intro">
+    <div class="card">
+      <h1>Something Special For My Love🎀</h1>
+      <p>Everything which you wanted to see is here.☘️<br>
+      I couldn't find this place on a map…🌿<br>so I made a little one.😅</p>
+      <button onclick="enter()">Enter the place🍃</button>
+    </div>
+  </div>
+
+  <div id="ui" class="hidden">
+    <div class="title">A world between your thoughts and my code🌿</div>
+    <div class="controls">
+      <button onclick="season('spring')">🌸 Spring</button>
+      <button onclick="season('summer')">☀️ Summer</button>
+      <button onclick="season('autumn')">🍂 Autumn</button>
+      <button onclick="season('winter')">❄️ Winter</button>
+      <button onclick="season('night')">🌙 Night</button>
+    </div>
+  </div>
+
+  <div id="note" class="hidden">Stay for a moment. There is nowhere else you need to be. 🌊</div>
+</div>
+<script>
+const world=document.getElementById('world'), particles=document.getElementById('particles');
+const messages={
+ spring:"Spring — when everything feels like a beginning you in my life as a new beginning... 🌸",
+ summer:"Summer — sunlight over the valley and the sea like your sunshine shines over me... ☀️",
+ autumn:"Autumn — a little slower, a little warmer like your heart...🍂",
+ winter:"Winter — quiet mountains, soft snow, peaceful skies like your nature... ❄️",
+ night:"Night — the same place, under a different sky as we are the same under different circumstances... 🌙"
+};
+function enter(){
+ document.getElementById('intro').classList.add('hidden');
+ document.getElementById('ui').classList.remove('hidden');
+ document.getElementById('note').classList.remove('hidden');
+ season('spring');
+}
+function season(s){
+ world.className=s;
+ particles.innerHTML='';
+ let icon=s==='spring'?'🌸':s==='summer'?'✦':s==='autumn'?'🍂':s==='winter'?'❄️':'✦';
+ let count=s==='summer'?14:20;
+ for(let i=0;i<count;i++){
+  const e=document.createElement('span'); e.className='particle'; e.textContent=icon;
+  e.style.left=Math.random()*100+'%'; e.style.animationDuration=(5+Math.random()*8)+'s';
+  e.style.animationDelay=(-Math.random()*8)+'s'; e.style.opacity=.35+Math.random()*.6;
+  particles.appendChild(e);
+ }
+ document.getElementById('note').textContent=messages[s];
+}
+</script>
+</body>
+</html>
